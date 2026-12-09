@@ -1,7 +1,7 @@
 # tmux 配置、终端剪贴板与代理接入备份
 
 首次整理：2026-09-30（Asia/Shanghai）
-本机 tmux 状态更新：2026-12-02（Asia/Shanghai）
+本机 tmux 状态更新：2026-12-09（Asia/Shanghai）
 
 本目录合并了原 `tmux_setup_20260916`（tmux 配置与迁移指南）和
 `tmux_setup_20260920`（代理自动接入说明与修改快照）。以后 tmux 相关备份统一放在这里。
@@ -13,8 +13,10 @@
 - [install_tmux_config.sh](./install_tmux_config.sh)：自动探测 `copy-command` 支持情况，选择对应配置；备份旧配置，安装低优先级保存包装脚本并重载当前 server。
 - [tmux-resurrect-save-low-priority](./tmux-resurrect-save-low-priority)：供 Continuum 定时保存使用，以低 CPU／磁盘优先级运行；手动 `Ctrl-b Ctrl-s` 不受影响。
 - [tmux_setup_guide.md](./tmux_setup_guide.md)：完整迁移、使用、验证和排障文档。
-- [tmux_state_20261202.md](./tmux_state_20261202.md)：2026-12-02 本机生效配置、自动恢复状态和 pane 布局概要；本机配置与仓库模板一致。
-- [tmux_pane_host_paths_20261202.md](./tmux_pane_host_paths_20261202.md)：2026-12-02 当前 10 个 session、42 个 window、151 个 pane 的分布、每个 pane 的宿主机目录及采集时前台命令。
+- [tmux_state_20261209.md](./tmux_state_20261209.md)：2026-12-09 本机生效配置、自动恢复状态和 pane 布局概要；本机配置与仓库模板一致。
+- [tmux_state_20261202.md](./tmux_state_20261202.md)：2026-12-02 的历史配置与布局记录。
+- [tmux_pane_host_paths_20261209.md](./tmux_pane_host_paths_20261209.md)：2026-12-09 当前 10 个 session、43 个 window、154 个 pane 的分布、逐 pane 宿主机目录和采集时前台命令。
+- [tmux_pane_host_paths_20261202.md](./tmux_pane_host_paths_20261202.md)：2026-12-02 的历史 pane 宿主机目录清单，共 151 个 pane。
 - [tmux_pane_paths_20261111.md](./tmux_pane_paths_20261111.md)：2026-11-11 当前 8 个 session、31 个 window、120 个 pane 的分布和逐 pane 绝对路径清单，附 Codex 恢复 ID。
 - [tmux_pane_paths_20261112.md](./tmux_pane_paths_20261112.md)：2026-11-12 当前 9 个 session、33 个 window、128 个 pane 的分布和逐 pane 绝对路径清单，附 Codex 恢复 ID。
 - [tmux_pane_paths_20261117.md](./tmux_pane_paths_20261117.md)：2026-11-17 当前 9 个 session、37 个 window、139 个 pane 的分布和逐 pane 绝对路径清单；18 个 Codex pane 中有 16 个对话 ID 可从快照启动命令确认，另 2 个未确认。
@@ -22,7 +24,7 @@
 - [tmux_pane_host_paths_20261122.md](./tmux_pane_host_paths_20261122.md)：2026-11-22 历史 pane 宿主机目录清单，共 143 个 pane。
 - [codex_pane_inventory_20261110.md](./codex_pane_inventory_20261110.md)：2026-11-10 当前运行 Codex 的 16 个 pane 清单，记录 tmux 定位目标、工作目录、任务线索和 10 个从 `codex resume` 启动参数确认的对话 ID。
 - tmux-resurrect + tmux-continuum：每 60 分钟以低优先级自动保存 session/window/pane 布局；Linux 用户登录时由 systemd 自动启动 tmux server，并自动恢复最近快照。
-- [session_layout_snapshot](./session_layout_snapshot/)：本机最新 Resurrect 布局快照为 2026-12-02 02:18，含 10 个 session、42 个 window、151 个 pane；配套 pane 可见画面归档一并保存。保留 2026-11-22 及更早历史快照。布局和屏幕归档只应保存在私有代码库；新电脑恢复步骤见迁移指南。
+- [session_layout_snapshot](./session_layout_snapshot/)：本机最新 Resurrect 布局快照为 2026-12-09 10:05:50，含 10 个 session、43 个 window、154 个 pane；配套 pane 可见画面一并保存。保留 2026-12-02、2026-11-22 及更早历史快照。布局和屏幕归档只应保存在私有代码库；新电脑恢复步骤见迁移指南。
 - [ubuntu20.04_local_install_20260916](./ubuntu20.04_local_install_20260916/)：本机 Ubuntu 20.04 的实际安装状态和生效配置备份。
 - [catppuccin-mocha-20260930](./catppuccin-mocha-20260930/README.md)：独立配色片段及 iTerm2 配色资源；主 `tmux.conf` 已包含本机 tmux 配色，Ubuntu 20.04 兼容配置不包含不兼容的配色选项。
 

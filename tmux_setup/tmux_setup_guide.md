@@ -564,21 +564,21 @@ Ubuntu 20.04 自带的 tmux 3.0a 不在此配色片段的支持范围内，不�
 
 ### 当前 session/window/pane 清单
 
-以下是 2026-12-02 02:18（Asia/Shanghai）保存的最新布局；快照包含 10 个 session、42 个 window、151 个 pane，并归档了各 pane 当时可见画面。逐 pane 的宿主机绝对工作目录、window 名称、pane 编号和采集时前台命令列在 [tmux_pane_host_paths_20261202.md](./tmux_pane_host_paths_20261202.md)；本机生效配置和恢复状态见 [tmux_state_20261202.md](./tmux_state_20261202.md)。精确 pane 顺序、分割方向、尺寸和恢复命令以 `session_layout_snapshot/last` 指向的 Resurrect 快照为准；完整 scrollback 不在快照中。
+以下是 2026-12-09 10:05:50（Asia/Shanghai）保存的最新布局；快照包含 10 个 session、43 个 window、154 个 pane，并归档了各 pane 当时可见画面。逐 pane 的宿主机绝对工作目录、window 名称、pane 编号和采集时前台命令列在 [tmux_pane_host_paths_20261209.md](./tmux_pane_host_paths_20261209.md)；本机生效配置和恢复状态见 [tmux_state_20261209.md](./tmux_state_20261209.md)。精确 pane 顺序、分割方向、尺寸和恢复命令以 session_layout_snapshot/last 指向的 Resurrect 快照为准；完整 scrollback 不在快照中。
 
 | Session | Windows | Panes |
 | --- | ---: | ---: |
-| `10` | 1 | 1 |
-| `control` | 9 | 30 |
-| `develop容器` | 5 | 19 |
-| `fr_max` | 2 | 20 |
-| `other` | 8 | 20 |
-| `other_modules` | 6 | 16 |
-| `planning` | 7 | 22 |
-| `ranger_mini_v3_old` | 1 | 7 |
-| `ranger_mini_v4` | 1 | 6 |
-| `榆林车` | 2 | 10 |
-| **合计** | **42** | **151** |
+| 10 | 1 | 1 |
+| control | 9 | 31 |
+| develop容器 | 5 | 19 |
+| fr_max | 2 | 20 |
+| other | 9 | 21 |
+| other_modules | 6 | 16 |
+| planning | 7 | 23 |
+| ranger_mini_v3_old | 1 | 7 |
+| ranger_mini_v4 | 1 | 6 |
+| 榆林车 | 2 | 10 |
+| **合计** | **43** | **154** |
 
 仓库保留当前快照及历史快照；本机 `~/.local/share/tmux/resurrect/` 中的自动保存历史不做全量同步。布局有重要变化时，按 `Ctrl-b Ctrl-s` 手动保存，再将最新 `.txt` 快照和配套 `pane_contents.tar.gz` 一起同步到备份目录，并更新 `last` 与 `pane_contents.tar.gz` 链接。
 
@@ -617,7 +617,7 @@ systemctl --user status tmux.service --no-pager
 - session/window/pane 名称、顺序、布局和工作目录可以恢复；当前可见屏幕画面通过 `pane_contents.tar.gz` 以静态文本恢复，完整 scrollback 不保存。
 - 插件只会恢复一小组已知程序。其他程序可以单独加入 `@resurrect-processes`，但应逐个验证；不要启用 `:all:`，以免意外重启不安全的命令。
 - 重新打开程序不等于恢复它断电前的内部状态。Codex、Apollo 工具或容器内的交互进程需要分别验证；程序自己的会话/任务数据应由程序本身保存。
-- 本目录的 `session_layout_snapshot/` 最新布局快照为 2026-12-02 02:18，配套 pane 可见画面归档于同次保存，并保留 2026-11-22、11-19、11-17、11-12、11-11、10-28、10-19 和 10-14 历史快照；不包含本机完整自动保存历史。迁移时先安装配置和恢复插件，再在新机第一次启动 tmux 之前将整个目录复制到 `~/.local/share/tmux/resurrect/`，保留 `last`、`pane_contents.tar.gz` 链接及其目标文件。
+- 本目录的 session_layout_snapshot/ 最新布局快照为 2026-12-09 10:05:50，配套 pane 可见画面归档于同次保存，并保留 2026-12-02、2026-11-22、11-19、11-17、11-12、11-11、10-28、10-19 和 10-14 历史快照；不包含本机完整自动保存历史。迁移时先安装配置和恢复插件，再在新机第一次启动 tmux 之前将整个目录复制到 ~/.local/share/tmux/resurrect/，保留 last、pane_contents.tar.gz 链接及其目标文件。
 - 快照和可见画面归档包含 session/window 名称、工作目录、pane 命令和终端上显示的文本（可能含内部主机地址、命令或对话内容）；本目录应只保存在私有代码库，不要公开分享或放入公共仓库。
 - 该机制防止 tmux 布局因意外关机丢失，不替代独立磁盘备份；磁盘损坏时，存于同一磁盘的恢复快照也可能丢失。
 

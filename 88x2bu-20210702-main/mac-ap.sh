@@ -6,16 +6,39 @@ set -Eeuo pipefail
 readonly CONNECTION="Mac-AP"
 readonly IFACE="wlp0s20f3"
 readonly EXPECTED_SSID="Mac-AP"
+readonly UPSTREAM_IFACE="enp0s31f6"
 readonly IW_BIN="${HOME}/.local/bin/iw"
 
 usage() {
     cat <<'EOF'
 用法：mac-ap.sh on|off|status
 
-  on      开启 Intel 网卡 2.4 GHz 热点，并恢复自动连接
-  off     关闭 Mac-AP，并关闭该热点配置的自动连接
+  on      确认有线网在线后开启热点；热点保持手动启动
+  off     关闭 Mac-AP，并确保它不会自动连接
   status  查看热点连接状态
 EOF
+}
+
+check_wired_uplink() {
+    local state carrier route
+
+    if [[ ! -r "/sys/class/net/${UPSTREAM_IFACE}/carrier" ]]; then
+        echo "拒绝开启 Mac-AP：找不到有线接口 ${UPSTREAM_IFACE}。" >&2
+        exit 1
+    fi
+
+    carrier="$(<"/sys/class/net/${UPSTREAM_IFACE}/carrier")"
+    state="$(nmcli -g GENERAL.STATE device show "$UPSTREAM_IFACE" 2>/dev/null || true)"
+    route="$(ip -4 route show default dev "$UPSTREAM_IFACE" 2>/dev/null || true)"
+
+    if [[ "$carrier" != "1" || "$state" != "100 (connected)" || -z "$route" ]]; then
+        echo "拒绝开启 Mac-AP：有线网 ${UPSTREAM_IFACE} 未就绪。" >&2
+        echo "检查结果：carrier=${carrier:-unknown}，NetworkManager=${state:-unknown}，IPv4默认路由=$([[ -n "$route" ]] && echo 有 || echo 无)" >&2
+        echo "请先接入并连通有线网络，再执行 mac-ap on。热点保持关闭。" >&2
+        exit 1
+    fi
+
+    echo "有线上游已就绪：${UPSTREAM_IFACE}（carrier=1，NetworkManager 已连接，有 IPv4 默认路由）。"
 }
 
 check_profile() {
@@ -46,7 +69,14 @@ check_profile() {
 
 show_status() {
     echo "热点配置：$CONNECTION（$EXPECTED_SSID，接口 $IFACE）"
+    echo "热点自动连接：$(nmcli -g connection.autoconnect connection show "$CONNECTION")"
+    if nmcli -t -f NAME connection show --active | grep -Fqx "$CONNECTION"; then
+        echo "Mac-AP 当前状态：已开启"
+    else
+        echo "Mac-AP 当前状态：未开启"
+    fi
     nmcli -f GENERAL.DEVICE,GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS device show "$IFACE"
+    echo "有线接口 ${UPSTREAM_IFACE}：$(nmcli -g GENERAL.STATE device show "$UPSTREAM_IFACE" 2>/dev/null || echo unavailable)"
     if [[ -x "$IW_BIN" ]]; then
         "$IW_BIN" dev "$IFACE" info 2>/dev/null \
             | grep -E '^(Interface |[[:space:]]*type |[[:space:]]*channel )' || true
@@ -56,10 +86,12 @@ show_status() {
 case "${1:-}" in
     on)
         check_profile
+        # Keep AP activation manual; only the user invoking this command can start it.
+        nmcli connection modify "$CONNECTION" connection.autoconnect no
+        check_wired_uplink
         nmcli radio wifi on
-        nmcli connection modify "$CONNECTION" connection.autoconnect yes
         nmcli connection up id "$CONNECTION" ifname "$IFACE"
-        echo "Mac-AP 已开启。"
+        echo "Mac-AP 已手动开启；自动连接仍关闭。"
         show_status
         ;;
     off)

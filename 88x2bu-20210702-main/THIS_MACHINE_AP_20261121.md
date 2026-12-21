@@ -1,10 +1,12 @@
 # 本机 Wi-Fi 热点配置记录
 
-配置时间：2026-11-21。目录中的 [5 GHz AP 方案](INSTALL-5GHZ-AP-NETWORKMANAGER.md) 使用 NetworkManager 的 `ipv4.method shared`，由 NetworkManager 创建热点、DHCP、DNS 和 NAT。
+配置时间：2026-11-23。目录中的 [5 GHz AP 方案](INSTALL-5GHZ-AP-NETWORKMANAGER.md) 使用 NetworkManager 的 `ipv4.method shared`，由 NetworkManager 创建热点、DHCP、DNS 和 NAT。
 
 **部署优先级：优先建立并验证 5 GHz 热点。** 首选信道 36 等符合当地监管要求的非 DFS 信道；5 GHz 因网卡、驱动、监管域或终端兼容性确实不可用时才回退到 2.4 GHz，并向用户说明实际频段。
 
-**当前状态（2026-11-22）：内置 Intel 网卡提供 2.4 GHz 热点。** 接口为 `wlp0s20f3`，SSID `Mac-AP`，信道 6；有线 `enp0s31f6` 为上游。热点已由 `mac-ap.sh on` 启动，NetworkManager 报告 `connected`，实际频率 2437 MHz。手机上次重新连接后的上网结果由用户于 2026-11-21 确认。NetworkManager 的 `Mac-AP` 自动连接已启用。
+**当前策略（2026-11-23）：热点默认关闭，不自动连接。** 只有用户手动运行 `mac-ap on`，且有线接口 `enp0s31f6` 同时满足物理载波、NetworkManager 已连接和 IPv4 默认路由三项检查后，才启动内置 Intel 网卡的 2.4 GHz 热点。当前主机通过 Wi-Fi `HUAZHU-JiHotel` 上网，有线接口 `enp0s31f6` 为 unavailable/carrier 0；因此热点应保持关闭。`mac-ap on` 会拒绝在无有线上游时启动。
+
+热点接口为 `wlp0s20f3`，SSID `Mac-AP`，信道 6。手机上次重新连接后的上网结果由用户于 2026-11-21 确认。NetworkManager 的 `Mac-AP` 自动连接现已关闭；本次实测 `mac-ap on` 因 carrier=0、NetworkManager 状态 `unavailable`、无有线默认路由而拒绝启动，热点保持关闭，现有酒店 Wi-Fi 连接保持不变。合盖唤醒或重新登录时，NetworkManager 不会自动激活该 AP 配置。
 
 此前 88x2bu USB 网卡曾成功建立 5 GHz 热点：USB ID `0bda:b812`，接口 `wlxe0e1a918da4f`，信道 36（5180 MHz，实际带宽 20 MHz），用户确认手机能上网。对应 `Mac-AP-5G-USB` 配置仍保留，但自动连接已关闭，以免抢占当前 Intel 热点。
 
@@ -51,7 +53,7 @@ nmcli connection up id Mac-AP-5G-USB ifname <USB接口>
 | 加密 | WPA2-PSK / AES-CCMP |
 | 网段 / 网关 | `10.42.0.0/24` / `10.42.0.1` |
 | DHCP | `10.42.0.10` 至 `10.42.0.254` |
-| 启动方式 | Intel 热点配置自动连接；需无线电开关开启。USB 5 GHz 配置自动连接关闭 |
+| 启动方式 | Intel 热点默认不自动连接；须手动运行 `mac-ap on` 并通过有线链路检查。USB 5 GHz 配置自动连接关闭 |
 | 密码文件 | `/home/mac/.local/state/mac-wifi-ap/credentials`，权限 0600；密码不写入仓库 |
 
 切回后已验证 Intel 热点为 `connected`、无线模式 `AP`、实际频率 2437 MHz、共享地址 `10.42.0.1/24`；手机重新连接后，用户确认能上网。USB 5 GHz 热点此前也已验证手机可上网。两种模式的 DNS、NAT 与转发由 NetworkManager 共享功能提供，xray 原进程保持运行。手机实际互联网吞吐尚未测量。
@@ -64,7 +66,7 @@ nmcli connection up id Mac-AP-5G-USB ifname <USB接口>
 cat "$HOME/.local/state/mac-wifi-ap/credentials"
 ```
 
-快速开关：脚本 `mac-ap.sh` 已链接到 `/usr/local/bin/mac-ap`，该目录在本机终端 PATH 中；新开终端后可在任意目录执行：
+快速开关：脚本 `mac-ap.sh` 已链接到 `/usr/local/bin/mac-ap`，该目录在本机终端 PATH 中；新开终端后可在任意目录执行。`on` 会检查 `enp0s31f6` 的物理载波、NetworkManager 连接状态和 IPv4 默认路由；任一缺失就拒绝开启。热点配置始终保持自动连接关闭：
 
 ```bash
 mac-ap on
@@ -72,14 +74,7 @@ mac-ap off
 mac-ap status
 ```
 
-NetworkManager 需要授权时会按系统配置提示认证；脚本只操作内置 Intel 网卡上的 `Mac-AP` 配置。关闭时会禁用此配置的自动连接，但不关闭整机 Wi-Fi 无线电，也不影响 USB 网卡配置；再次开启会恢复热点自动连接。脚本不操作 v2rayN / Xray。
-
-也可以直接使用 NetworkManager 命令：
-
-```bash
-nmcli connection up id Mac-AP ifname wlp0s20f3
-nmcli connection down id Mac-AP
-```
+NetworkManager 需要授权时会按系统配置提示认证；脚本只操作内置 Intel 网卡上的 `Mac-AP` 配置。关闭时不关闭整机 Wi-Fi 无线电，也不影响 USB 网卡配置。请用 `mac-ap on` 经有线链路检查后启动；直接运行 `nmcli connection up id Mac-AP` 会绕过这项检查。脚本不操作 v2rayN / Xray。
 
 状态检查：
 
@@ -90,4 +85,4 @@ ip -4 route show default
 sudo cat /var/lib/NetworkManager/dnsmasq-wlp0s20f3.leases
 ```
 
-若无线被关闭，先执行 `nmcli radio wifi on`。本热点使用普通网络转发；本机监听在 `127.0.0.1:10808` 的 v2rayN 代理不会自动对热点客户端共享。TrustAccess VPN 内网访问也需另行验证。
+若无线被关闭，`mac-ap on` 会开启无线电，但仍先检查有线网络。热点使用普通网络转发；本机监听在 `127.0.0.1:10808` 的 v2rayN 代理不会自动对热点客户端共享。TrustAccess VPN 内网访问也需另行验证。

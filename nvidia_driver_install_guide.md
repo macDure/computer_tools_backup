@@ -1,16 +1,23 @@
 # ThinkPad T14p Gen3 (Ubuntu 24.04) NVIDIA 显卡驱动安装与配置指南
 
-本指南整理了针对搭载 NVIDIA 独显（Ada Lovelace 架构，如 RTX 4050/4060 等）的 ThinkPad T14p Gen3 笔记本电脑在 Ubuntu 24.04 系统下安装显卡驱动并设置为默认显示显卡的完整步骤。
+**本机自 2026-12-29 起使用 `on-demand` 模式。** Intel 核显负责桌面渲染和内屏显示，需要独显的应用可单独调用 NVIDIA。已装好驱动的机器直接看第四步和安装后验证，跳过驱动清理及重装。
+
+| 本机实测项目 | 配置 |
+|---|---|
+| 系统 | Ubuntu 24.04.4 LTS，内核 `7.0.0-42-generic`，GNOME 46 / X11 |
+| 核显和内屏 | Intel Arrow Lake-P，`i915`，内屏 `eDP-1`，3072 × 1920，120 Hz |
+| 独显和驱动 | GeForce RTX 5050 Laptop GPU，`nvidia-driver-595-open`，595.84 |
+
+同目录独立脚本 `setup_nvidia.sh` 仍会执行 `prime-select nvidia`。**要保留按需模式，请勿直接运行这个旧脚本。** 文末的按需模式脚本示例使用不同的文件名。
 
 ---
 
 ## 核心问题背景
 
-对于较新的 NVIDIA 显卡（如 Ada Lovelace 架构），在较新的 Linux 内核中，NVIDIA 驱动要求必须使用**开源内核模块（Open Kernel Modules）**。
-如果安装了标准的闭源驱动（例如 `nvidia-driver-580` 或 `nvidia-driver-595`），可能会导致内核无法正常分配设备，报错：
+本机 RTX 5050 Laptop GPU 使用 NVIDIA 开源内核模块。驱动安装和桌面渲染模式可以分别配置。若内核日志出现以下错误，应先检查驱动包。
 > `NVRM: installed in this system requires use of the NVIDIA open kernel modules.`
 
-此时运行 `nvidia-smi` 会提示 `No devices were found`。因此，必须安装带 **`-open`** 后缀的开源驱动版本。
+此时运行 `nvidia-smi` 可能提示 `No devices were found`。请按第二步安装带 **`-open`** 后缀的驱动版本。
 
 ---
 
@@ -37,7 +44,7 @@ sudo apt-get autoremove -y
 2. **安装推荐的开源驱动（以目前推荐的 595 版本为例）**：
    同时安装 `nvidia-prime`（用于显卡切换管理）和 `nvidia-settings`（NVIDIA 控制面板）。
    ```bash
-   sudo apt-get install -y nvidia-driver-595-open nvidia-prime nvidia-settings
+   sudo apt-get install -y nvidia-driver-595-open nvidia-prime nvidia-settings mesa-utils
    ```
    > **提示**：如果您想查看当前系统推荐的最新版本，可以运行 `ubuntu-drivers devices`。如果推荐了其他版本（如 `600-open`），可将上述命令中的 `595-open` 替换为推荐的版本号。
 
@@ -66,15 +73,24 @@ EOF
 
 官方机制说明：[Ubuntu 自动更新文档](https://ubuntu.com/server/docs/how-to/software/automatic-updates/)。
 
-### 第四步：配置默认使用 NVIDIA 独显输出
+### 第四步：设置 Intel 核显负责桌面，NVIDIA 独显按需调用
 
-运行以下命令，将显示模式设置为独显直连/专有渲染模式：
+本机原先使用 `nvidia` 模式。一次隔夜合盖唤醒后，Xorg 记录了 `NVIDIA: Wait for channel idle timed out`，并缺少显示设备和键鼠的恢复记录。为降低桌面对独显的依赖，改用 NVIDIA PRIME 按需渲染。此项调整不需要安装桌面扩展。
+
+先在宿主机上查询当前配置。若已经显示 `on-demand`，直接核对下文的实际渲染结果。
 
 ```bash
-sudo prime-select nvidia
+prime-select query
 ```
 
-设置成功后，系统会提示 `Info: selecting the nvidia profile`，并自动更新 `initramfs`。
+从原来的 `nvidia` 模式切换时，执行以下命令并等待 `initramfs` 更新完成。
+
+```bash
+sudo prime-select on-demand
+prime-select query
+```
+
+预期输出为 `on-demand`。这只能确认配置已写入，当前桌面仍可能使用原来的显卡。按第五步手动重启后，再验证两张卡的实际渲染结果。
 
 ### 第五步：保存工作后按需手动重启
 
@@ -88,25 +104,60 @@ sudo reboot
 
 ## 安装后验证
 
-系统重启后，打开终端，执行以下命令进行检查：
+系统重启后，在本机图形桌面的终端中执行以下检查。若找不到 `glxinfo`，执行 `sudo apt-get install mesa-utils`。
 
 ### 1. 验证驱动加载状态
 ```bash
 nvidia-smi
 ```
-* **正常现象**：应该能够看到显卡型号（如 GeForce RTX 4050 Laptop）、显存使用情况以及驱动版本号（595.xx）。
+本机能看到 RTX 5050 Laptop GPU 和驱动 595.84。`nvidia-smi` 能确认独显可用，判断桌面使用哪张卡还需要检查渲染器。
 
-### 2. 验证当前主显卡状态
+### 2. 验证默认桌面和按需渲染
+
 ```bash
 prime-select query
+echo "$XDG_SESSION_TYPE"
+glxinfo -B | grep 'OpenGL renderer string'
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
+    glxinfo -B | grep 'OpenGL renderer string'
 ```
-* **正常输出**：`nvidia`
 
-### 3. 验证运行模式 (X11/Wayland)
+| 命令 | 2026-12-29 重启后实测 |
+|---|---|
+| `prime-select query` | `on-demand` |
+| `echo "$XDG_SESSION_TYPE"` | `x11` |
+| 默认运行 `glxinfo` | `Mesa Intel(R) Graphics (ARL)` |
+| 指定 NVIDIA 后运行 `glxinfo` | `NVIDIA GeForce RTX 5050 Laptop GPU/PCIe/SSE2` |
+
+要让单个 OpenGL/GLX 应用使用独显，在启动命令前加上两个环境变量即可，无需全局导出。下面以 `mesa-utils` 提供的 `glxgears` 为例，其他应用替换命令末尾的程序名即可。详见 [NVIDIA 595.84 PRIME Render Offload 文档](https://download.nvidia.com/XFree86/Linux-x86_64/595.84/README/primerenderoffload.html)。
+
 ```bash
-echo $XDG_SESSION_TYPE
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia glxgears
 ```
-* **说明**：在 X11 下 `prime-select nvidia` 的性能和兼容性最佳。
+
+本机独显位于 `0000:01:00.0`。退出独显应用后，可用以下命令检查运行时电源状态。当天测试中曾观察到 `suspended`。若显示 `active`，说明读取时独显处于活动状态，仍应以上面的双渲染器测试判断按需调用是否生效。
+
+```bash
+cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status
+```
+
+### 3. 验证合盖唤醒及恢复原模式
+
+先保存工作，分别测试锁屏后合盖和直接合盖。开盖后确认可以正常解锁、键盘和触控板可用、原工作窗口仍在。对照测试前后的内核计数和同一时段的日志。
+
+```bash
+grep . /sys/power/suspend_stats/{success,fail}
+journalctl -b --since '15 min ago' --no-pager \
+    -g 'Lid (closed|opened)|PM: suspend (entry|exit)|got resume for|Wait for channel idle timed out|inhibitor timeout'
+```
+
+2026-12-29 切换后完成两次短时睡眠和唤醒，内核计数为成功 2 次、失败 0 次。两次 Xorg 都收到了显示设备和键鼠的恢复通知，原桌面会话保留，未复现 NVIDIA 通道超时。第一轮睡眠前仍出现约 30 秒的 GNOME 锁屏等待。两次短测还不能确认隔夜唤醒和长期稳定性。
+
+**仅在需要恢复原来的 NVIDIA 主渲染模式时**，执行以下命令，保存工作后按第五步手动重启。重启后检查 `prime-select query` 输出 `nvidia`，默认 `glxinfo -B` 显示 NVIDIA。
+
+```bash
+sudo prime-select nvidia
+```
 
 ### 4. 验证驱动自动更新排除规则
 
@@ -130,7 +181,7 @@ sudo rm /etc/apt/apt.conf.d/99-local-nvidia-driver-no-auto-upgrades
 
 ## 自动化一键配置脚本
 
-您也可以将以下内容保存为 `setup_nvidia.sh` 脚本，在另一台电脑上执行安装、驱动自动更新排除配置和默认显卡设置。**安装成功后脚本会自动禁止驱动自动升级；不会自动重启电脑或图形桌面。**
+以下示例适用于需要重新安装驱动的同类双显卡机器，另存为 `setup_nvidia_on_demand.sh`。**脚本会清理旧驱动、配置驱动自动更新排除规则并切换为按需模式。** 只切换显卡时跳过脚本，按第四步操作即可。
 
 ```bash
 #!/bin/bash
@@ -146,7 +197,7 @@ sudo apt-get autoremove -y
 # 2. 更新源并安装驱动
 echo "[2/5] 安装开源版 NVIDIA 595 驱动..."
 sudo apt-get update
-sudo apt-get install -y nvidia-driver-595-open nvidia-prime nvidia-settings
+sudo apt-get install -y nvidia-driver-595-open nvidia-prime nvidia-settings mesa-utils
 
 # 3. 安装成功后自动禁止驱动自动升级，保留其它系统安全更新
 echo "[3/5] 配置 NVIDIA 驱动自动更新排除规则..."
@@ -162,20 +213,24 @@ Unattended-Upgrade::Package-Blacklist {
 EOF
 apt-config dump | sed -n '/^Unattended-Upgrade::Package-Blacklist/p'
 
-# 4. 切换默认显卡
-echo "[4/5] 设置独显为默认输出设备..."
-sudo prime-select nvidia
+# 4. 设置按需渲染并核对写入结果
+echo "[4/5] 设置 Intel 核显负责桌面，NVIDIA 独显按需调用..."
+sudo prime-select on-demand
+if [[ "$(prime-select query)" != on-demand ]]; then
+    echo "未能切换到 on-demand，请检查核显识别和驱动安装情况。" >&2
+    exit 1
+fi
 
 # 5. 仅提示用户，不执行重启或图形桌面重启
 echo "[5/5] 配置完成，NVIDIA 驱动自动升级已禁用！"
 echo "=========================================================="
 echo "请先保存所有工作，再在维护窗口手动重启以应用更改: sudo reboot"
-echo "重启后可使用 nvidia-smi 和 prime-select query 进行验证。"
+echo "重启后请按安装后验证步骤分别检查 Intel 和 NVIDIA 渲染器。"
 echo "=========================================================="
 ```
 
 **执行脚本方法**：
 ```bash
-chmod +x setup_nvidia.sh
-./setup_nvidia.sh
+chmod +x setup_nvidia_on_demand.sh
+./setup_nvidia_on_demand.sh
 ```

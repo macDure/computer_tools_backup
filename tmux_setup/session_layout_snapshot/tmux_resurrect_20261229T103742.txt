@@ -1,0 +1,197 @@
+pane	10	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/computer_tools_backup	1	bash	:
+pane	control	0	0	:-	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	control	0	0	:-	1	:/home/mac/mkcode/apollo_test/application-core	:/home/mac/mkcode/application-core/modules/control	0	bash	:
+pane	control	0	0	:-	2	分析两数据包控制误差 | application-core	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	control	0	0	:-	3	对比同步control代码并推送 | application-core	:/home/mac/mkcode/application-core	1	bash	:
+pane	control	1	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	control	1	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	control	1	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/control_results	0	bash	:
+pane	control	1	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/data/control_reports	0	bash	:
+pane	control	1	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	1	bash	:
+pane	control	2	0	:	0	继续迭代 plot_control_records 工具 | control	:/home/mac/mkcode/application-core/modules/control	0	bash	:
+pane	control	2	0	:	1	分析转向标定结果 | application-core	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	control	2	0	:	2	:/home/mac/mkcode/application-core	:/home/mac	0	bash	:
+pane	control	2	0	:	3	:/home/mac/mkcode/apollo_test/application-core/modules/canbus	:/home/mac	0	bash	:
+pane	control	2	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/control	1	bash	:
+pane	control	3	0	:	0	:/home/mac/mkcode/application-core/modules/control	:/home/mac	0	bash	:
+pane	control	3	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	control	3	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/control	0	bash	:
+pane	control	3	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	1	bash	:
+pane	control	4	0	:	0	修改steer报文精度为0.05 | application-core	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	control	4	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/canbus	0	bash	:
+pane	control	4	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/canbus_vehicle	0	bash	:
+pane	control	4	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	control	5	0	:	0	提炼Planning容器流程并设计Canbus指南 | canbus	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	control	5	0	:	1	:/home/mac/mkcode/apollo_test/application-core	:/home/mac	1	bash	:
+pane	control	6	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/control	0	bash	:
+pane	control	6	0	:	1	继续会话未完成工作 | control	:/home/mac/mkcode/application-core/modules/control	1	bash	:
+pane	control	7	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/control/tools/record_play	0	bash	:
+pane	control	7	0	:	1	研究循迹工具用法 | control	:/home/mac/mkcode/application-core/modules/control/tools/record_play	1	bash	:
+pane	control	8	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/vehicle_adapt_tools	0	bash	:
+pane	control	8	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	control	8	1	:*	2	分析工具参数分支修改 | application-core	:/home/mac/mkcode/application-core	1	codex	:codex
+pane	develop容器	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-foundation	1	bash	:
+pane	develop容器	0	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	develop容器	0	1	:*	2	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	develop容器	0	1	:*	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules	0	bash	:
+pane	develop容器	0	1	:*	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/map	0	bash	:
+pane	develop容器	0	1	:*	5	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	develop容器	1	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	develop容器	2	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	develop容器	2	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-foundation	0	bash	:
+pane	develop容器	2	0	:	2	:/home/mac/mkcode/apollo_test/application-foundation	:/home/mac	0	bash	:
+pane	develop容器	2	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	develop容器	2	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules	1	bash	:
+pane	develop容器	3	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	develop容器	3	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	develop容器	3	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	develop容器	3	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	develop容器	4	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	develop容器	4	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	fr_max	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	0	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	0	1	:*	2	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	0	1	:*	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	fr_max	0	1	:*	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/profiles/fr_max/modules	0	bash	:
+pane	fr_max	0	1	:*	5	mac-ThinkPad-T14p-Gen-3	:/home/mac/1112/application-core	0	bash	:
+pane	fr_max	0	1	:*	6	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	fr_max	0	1	:*	7	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/control	0	bash	:
+pane	fr_max	0	1	:*	8	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/control	1	bash	:
+pane	fr_max	1	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	1	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	1	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	1	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	1	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	1	0	:	5	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/planning	0	bash	:
+pane	fr_max	1	0	:	6	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	fr_max	1	0	:	7	:/home/mac	:/home/mac	1	bash	:
+pane	other	0	1	:*	0	配置 tmux 滚轮翻页 | mac	:/home/mac	0	bash	:
+pane	other	0	1	:*	1	整理并清理电脑文件 | mac	:/home/mac	1	bash	:
+pane	other	1	0	:	0	:/home/mac	:/home/mac	0	bash	:
+pane	other	1	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/stock_research_mac	0	bash	:
+pane	other	1	0	:	2	运行暂存集校验 | stock_research_mac	:/home/mac/macperson/stock_research_mac	1	bash	:
+pane	other	2	0	:	0	:/home/mac	:/home/mac	0	bash	:
+pane	other	2	0	:	1	:/home/mac	:/home/mac	0	bash	:
+pane	other	2	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	other	2	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	other	2	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac	1	bash	:
+pane	other	3	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/computer_tools_backup	0	bash	:
+pane	other	3	0	:	1	查找文档并编写 USB WiFi AP 脚本 | computer_tools_backup	:/home/mac/macperson/computer_tools_backup	1	bash	:
+pane	other	4	0	:	0	:/home/mac/macperson/stock	:/home/mac	0	bash	:
+pane	other	4	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/hermes-agent	0	bash	:
+pane	other	4	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/stock	0	bash	:
+pane	other	4	0	:	3	:/home/mac/macperson/stock	:/home/mac	1	bash	:
+pane	other	5	0	:	0	排查合盖黑屏无法恢复 | computer_tools_backup	:/home/mac	1	bash	:
+pane	other	6	0	:	0	配置Hermes Agent接入ChatGPT | hermes-agent	:/home/mac/macperson/hermes-agent	0	bash	:
+pane	other	6	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/hermes-agent	1	bash	:
+pane	other	7	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/macperson/DBC-Editor	0	bash	:
+pane	other	7	0	:	1	研究并构建DBC可视化软件 | DBC-Editor	:/home/mac/macperson/DBC-Editor	1	bash	:
+pane	other	8	0	:	0	配置 Orin 免密登录并整理文档 | mac	:/home/mac	1	bash	:
+pane	other_modules	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/dreamview_plus	0	bash	:
+pane	other_modules	0	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/dreamview_plus	0	bash	:
+pane	other_modules	0	1	:*	2	:/home/mac/mkcode/application-core/modules	:/home/mac/mkcode/application-foundation	1	bash	:
+pane	other_modules	1	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	other_modules	1	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	other_modules	1	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/map	1	bash	:
+pane	other_modules	2	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/canbus	0	bash	:
+pane	other_modules	2	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/canbus_vehicle	0	bash	:
+pane	other_modules	2	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/canbus	0	bash	:
+pane	other_modules	2	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/canbus_vehicle	1	bash	:
+pane	other_modules	3	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/external_command	0	bash	:
+pane	other_modules	3	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/external_command	0	bash	:
+pane	other_modules	3	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	1	bash	:
+pane	other_modules	4	0	:	0	检查并修复地图 routing 问题 | map	:/home/mac/mkcode/application-core/modules/map	1	bash	:
+pane	other_modules	5	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules	0	bash	:
+pane	other_modules	5	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-foundation	1	bash	:
+pane	planning	0	0	:	0	:/home/mac/mkcode/apollo_test/application-core/modules/planning	:/home/mac	0	bash	:
+pane	planning	0	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/data/map_data	0	bash	:
+pane	planning	0	0	:	2	确认 dd237260 是否引入曲率约束 | application-core	:/home/mac/mkcode/application-core	0	bash	:
+pane	planning	0	0	:	3	:/home/mac/mkcode/application-core	:/home/mac	0	bash	:
+pane	planning	0	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	planning	1	0	:-	0	:/home/mac/mkcode/application-core/modules/planning	:/home/mac	0	bash	:
+pane	planning	1	0	:-	1	⠹ 接力完成泊车问题 | planning	:/home/mac/mkcode/application-core/modules/planning	0	codex	:codex
+pane	planning	1	0	:-	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/control	0	bash	:
+pane	planning	1	0	:-	3	部署环境2最新分支并切换代码 | application-core	:/home/mac/mkcode/apollo_test/application-core	1	codex	:codex
+pane	planning	2	1	:*	0	梳理并落地planning流程 | application-core	:/home/mac/mkcode/application-core	0	bash	:
+pane	planning	2	1	:*	1	⠼ 研究仿真文档并分析容器用法 | application-core	:/home/mac/mkcode/application-core	1	codex	:codex
+pane	planning	3	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	planning	3	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/planning	0	bash	:
+pane	planning	3	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	planning	3	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	planning	3	0	:	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules/planning	0	bash	:
+pane	planning	3	0	:	5	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	planning	4	0	:	0	:/home/mac/mkcode/application-core	:/home/mac	0	bash	:
+pane	planning	4	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	planning	5	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	planning	5	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	planning	6	0	:Z	0	迁移控制任务并启用防滑 | control	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	planning	6	0	:Z	1	分析 wlx 转向测试数据 | planning	:/home/mac/mkcode/application-core/modules/planning	1	bash	:
+pane	planning	7	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	1	bash	:
+pane	ranger_mini_v3_old	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	ranger_mini_v3_old	0	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules	0	bash	:
+pane	ranger_mini_v3_old	0	1	:*	2	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	ranger_mini_v3_old	0	1	:*	3	调试planning紧急停车决策 | mac	:/home/mac	0	bash	:
+pane	ranger_mini_v3_old	0	1	:*	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/profiles/ranger_mini_v3/modules	0	bash	:
+pane	ranger_mini_v3_old	0	1	:*	5	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	ranger_mini_v3_old	0	1	:*	6	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	1	bash	:
+pane	ranger_mini_v4	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	ranger_mini_v4	0	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/modules	0	bash	:
+pane	ranger_mini_v4	0	1	:*	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core/profiles/ranger_mini_v3/modules	0	bash	:
+pane	ranger_mini_v4	0	1	:*	3	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	ranger_mini_v4	0	1	:*	4	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	ranger_mini_v4	0	1	:*	5	mac-ThinkPad-T14p-Gen-3	:/home/mac	1	bash	:
+pane	榆林车	0	1	:*	0	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/modules/planning	0	bash	:
+pane	榆林车	0	1	:*	1	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/apollo_test/application-core	0	bash	:
+pane	榆林车	0	1	:*	2	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	榆林车	0	1	:*	3	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/profiles/wlx_5t_001/modules	1	bash	:
+pane	榆林车	0	1	:*	4	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core/profiles/wlx_5t_002/modules	0	bash	:
+pane	榆林车	0	1	:*	5	mac-ThinkPad-T14p-Gen-3	:/home/mac/mkcode/application-core	0	bash	:
+pane	榆林车	1	0	:	0	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	榆林车	1	0	:	1	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	榆林车	1	0	:	2	mac-ThinkPad-T14p-Gen-3	:/home/mac	0	bash	:
+pane	榆林车	1	0	:	3	mac-ThinkPad-T14p-Gen-3	:/home/mac	1	bash	:
+window	10	0	:bash	1	:*	c37e,144x36,0,0,1	:
+window	control	0	:control当前功能开发	0	:-	1f92,145x38,0,0{68x38,0,0[68x19,0,0,2,68x18,0,20,3],76x38,69,0[76x19,69,0,4,76x18,69,20,5]}	off
+window	control	1	:control工具调试-容器1	0	:	28ab,145x38,0,0{72x38,0,0[72x19,0,0{33x19,0,0,6,38x19,34,0,7},72x18,0,20,8],72x38,73,0[72x19,73,0,9,72x18,73,20,10]}	off
+window	control	2	:底盘适配工具开发	0	:	4db3,145x38,0,0{72x38,0,0[72x19,0,0,11,72x18,0,20,12],72x38,73,0[72x19,73,0,13,72x18,73,20{34x18,73,20,14,37x18,108,20,15}]}	off
+window	control	3	:control 代码管理	0	:	1459,145x38,0,0{72x38,0,0[72x19,0,0,16,72x18,0,20,17],72x38,73,0[72x19,73,0,18,72x18,73,20,19]}	off
+window	control	4	:canbus-codex	0	:	a1ee,145x38,0,0{70x38,0,0,20,74x38,71,0[74x18,71,0,21,74x19,71,19{33x19,71,19,22,40x19,105,19,23}]}	off
+window	control	5	:canbus&control流程建设	0	:	4262,145x38,0,0{71x38,0,0,24,73x38,72,0,25}	off
+window	control	6	:车辆标定工具开发	0	:	46d7,145x38,0,0{72x38,0,0,26,72x38,73,0,27}	off
+window	control	7	:循迹工具	0	:	46dc,145x38,0,0{72x38,0,0,28,72x38,73,0,29}	off
+window	control	8	:车辆适配工具重构	1	:*	8dc4,145x38,0,0{72x38,0,0[72x19,0,0,30,72x18,0,20,31],72x38,73,0,32}	off
+window	develop容器	0	:本地develop调试多窗口	1	:*	2397,145x38,0,0{72x38,0,0[72x19,0,0,33,72x18,0,20{32x18,0,20,34,39x18,33,20,35}],72x38,73,0[72x19,73,0,36,72x18,73,20{25x18,73,20,37,46x18,99,20,38}]}	off
+window	develop容器	1	:本地调试数据log多窗口	0	:	6639,145x38,0,0,39	off
+window	develop容器	2	:apollo-test容器多窗口develop	0	:	c784,145x38,0,0{72x38,0,0[72x19,0,0,40,72x18,0,20,41],72x38,73,0[72x19,73,0{31x19,73,0,42,40x19,105,0,43},72x18,73,20,44]}	off
+window	develop容器	3	:A6000服务器容器多窗口调试	0	:	24af,145x38,0,0[145x19,0,0{72x19,0,0,45,72x19,73,0,46},145x18,0,20{72x18,0,20,47,72x18,73,20,48}]	off
+window	develop容器	4	:借token	0	:	86dc,145x38,0,0{72x38,0,0,49,72x38,73,0,50}	off
+window	fr_max	0	:ssh多窗口文件处理	1	:*	2001,145x38,0,0{73x38,0,0[73x19,0,0{30x19,0,0,51,42x19,31,0,52},73x18,0,20{30x18,0,20,53,42x18,31,20,54}],71x38,74,0[71x19,74,0{33x19,74,0,55,37x19,108,0,56},71x18,74,20{33x18,74,20[33x7,74,20,57,33x10,74,28,58],37x18,108,20,59}]}	off
+window	fr_max	1	:fr_max 多窗口调试	0	:	975f,183x44,0,0{89x44,0,0[89x22,0,0{49x22,0,0,60,39x22,50,0[39x11,50,0,61,39x10,50,12,62]},89x21,0,23{49x21,0,23,63,39x21,50,23,64}],93x44,90,0[93x22,90,0{48x22,90,0,65,44x22,139,0,66},93x21,90,23,67]}	off
+window	other	0	:tmux配置，系统清理	1	:*	46e1,145x38,0,0{72x38,0,0,68,72x38,73,0,69}	off
+window	other	1	:codex-local-shuimu	0	:	c07f,144x36,0,0{71x36,0,0,70,72x36,72,0[72x18,72,0,71,72x17,72,19,72]}	off
+window	other	2	:lenovo-ssh	0	:	b507,145x38,0,0{65x38,0,0[65x18,0,0{27x18,0,0,73,37x18,28,0,74},65x19,0,19,75],79x38,66,0[79x18,66,0,76,79x19,66,19,77]}	off
+window	other	3	:computer_tools_backup	0	:	86e2,145x38,0,0{72x38,0,0,78,72x38,73,0,79}	off
+window	other	4	:stock	0	:	cd45,161x40,0,0{80x40,0,0[80x20,0,0,80,80x19,0,21{39x19,0,21,81,40x19,40,21,82}],80x40,81,0,83}	off
+window	other	5	:系统问题	0	:	d676,161x40,0,0,84	off
+window	other	6	:herness	0	:	b718,183x44,0,0{91x44,0,0,85,91x44,92,0,86}	off
+window	other	7	:candb++开源软件使用	0	:	3e41,161x40,0,0{80x40,0,0,87,80x40,81,0,88}	off
+window	other	8	:bash	0	:	df3b,183x44,0,0,89	:
+window	other_modules	0	:dreamview代码管理	1	:*	8a46,145x38,0,0{68x38,0,0[68x19,0,0,90,68x18,0,20,91],76x38,69,0,92}	off
+window	other_modules	1	:prediction代码管理	0	:	2fde,183x44,0,0{91x44,0,0[91x22,0,0,93,91x21,0,23,94],91x44,92,0,95}	off
+window	other_modules	2	:canbus代码管理	0	:	c22b,161x40,0,0{80x40,0,0[80x20,0,0,96,80x19,0,21,97],80x40,81,0[80x20,81,0,98,80x19,81,21,99]}	off
+window	other_modules	3	:external_command代码管理	0	:	7370,203x46,0,0{101x46,0,0[101x23,0,0,100,101x22,0,24,101],101x46,102,0,102}	off
+window	other_modules	4	:map	0	:	ab6a,161x40,0,0,103	off
+window	other_modules	5	:common_msg	0	:	ce9d,161x40,0,0{80x40,0,0,104,80x40,81,0,105}	off
+window	planning	0	:codex-planning-ilqr	0	:	7c18,145x38,0,0{66x38,0,0[66x9,0,0,106,66x9,0,10,107,66x18,0,20,108],78x38,67,0[78x19,67,0,109,78x18,67,20,110]}	off
+window	planning	1	:planning实车问题修复	0	:-	2a33,145x38,0,0{78x38,0,0[78x16,0,0,111,78x21,0,17,112],66x38,79,0[66x16,79,0,113,66x21,79,17,114]}	off
+window	planning	2	:codex-planning代码闭环流程	1	:*	1ade,145x38,0,0{66x38,0,0,115,78x38,67,0,116}	off
+window	planning	3	:planning代码管理	0	:	108c,145x38,0,0{39x38,0,0[39x19,0,0,117,39x18,0,20,118],105x38,40,0[105x19,40,0{41x19,40,0,119,63x19,82,0,120},105x18,40,20{41x18,40,20,121,63x18,82,20,122}]}	off
+window	planning	4	:codex-agy-reference_as_path	0	:	eeda,183x44,0,0{91x44,0,0,123,91x44,92,0,124}	off
+window	planning	5	:simulation代码管理	0	:	d33e,145x38,0,0{72x38,0,0,125,72x38,73,0,126}	off
+window	planning	6	:planning-canbus-联动	0	:Z	b234,145x38,0,0[145x18,0,0,127,145x19,0,19,128]	off
+window	planning	7	:bash	0	:	b351,145x38,0,0,129	:
+window	ranger_mini_v3_old	0	:mini_v3多窗口文件管理	1	:*	f8a2,161x40,0,0{82x40,0,0[82x20,0,0{31x20,0,0,130,50x20,32,0,131},82x19,0,21{31x19,0,21,132,50x19,32,21,133}],78x40,83,0[78x20,83,0{27x20,83,0,134,50x20,111,0,135},78x19,83,21,136]}	off
+window	ranger_mini_v4	0	:bash	1	:*	3739,161x40,0,0{80x40,0,0[80x20,0,0{29x20,0,0,137,50x20,30,0,138},80x19,0,21,139],80x40,81,0[80x20,81,0{29x20,81,0,140,50x20,111,0,141},80x19,81,21,142]}	:
+window	榆林车	0	:榆林车代码管理	1	:*	4b66,145x38,0,0{71x38,0,0[71x20,0,0{40x20,0,0,143,30x20,41,0,144},71x17,0,21,145],73x38,72,0[73x8,72,0,146,73x11,72,9,147,73x17,72,21,148]}	off
+window	榆林车	1	:榆林车实车调试	0	:	1e5c,183x44,0,0{91x44,0,0[91x22,0,0,149,91x10,0,23,150,91x10,0,34,151],91x44,92,0,152}	off
+state	planning	other_modules
